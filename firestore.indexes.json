@@ -1,0 +1,1 @@
+{"indexes":[{"collectionGroup":"scores","queryScope":"COLLECTION","fields":[{"fieldPath":"gameTitle","order":"ASCENDING"},{"fieldPath":"score","order":"DESCENDING"}]}],"fieldOverrides":[]}

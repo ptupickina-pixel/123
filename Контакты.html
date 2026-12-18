@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="Контакты.html">Контакты</a></li>
+            <li><a href="records.html">Рекорды</a></li>
+            <li><a href="admin.html">Административная панель</a></li>
+        </ul>
+    </nav>
+    <div class="page-content">
+        <h1>Контакты</h1>
+        <p>Свяжитесь с нами любым удобным способом:</p>
+        <ul class="contact-list">
+            <li>Email: <a href="mailto:info@mygamesite.ru">info@mygamesite.ru</a></li>
+            <li>Телефон: +7 (900) 000-00-00</li>
+            <li>Сайт университета: <a href="https://synergy.ru" target="_blank">synergy.ru</a></li>
+        </ul>
+        <p><a href="site2.html">Вторая страница сайта</a></p>
+    </div>
+
+<script>document.querySelectorAll(".main-nav a").forEach(a => a.addEventListener("click", () => { document.getElementById("burger-toggle").checked = false; }));</script>
+</body>
+</html>

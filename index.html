@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой первый сайт</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ============================================== -->
+    <!-- НАВИГАЦИЯ С КНОПКОЙ ВОЙТИ -->
+    <!-- ============================================== -->
+    <input type="checkbox" id="burger-toggle" class="burger-toggle">
+    <label for="burger-toggle" class="burger-label">☰ Меню</label>
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="Контакты.html">Контакты</a></li>
+            <li><a href="records.html">Рекорды</a></li>
+            <li><a href="admin.html">Административная панель</a></li>
+        </ul>
+        <!-- Кнопка "Войти" (показывается, если не авторизован) -->
+        <button id="login-btn" class="login-btn">Войти</button>
+        <!-- Профиль пользователя (показывается, если авторизован) -->
+        <div id="user-menu" class="user-menu" style="display: none;">
+            <span id="user-display-name" class="user-name">Пользователь</span>
+            <button id="logout-btn" class="logout-btn-small">Выйти</button>
+        </div>
+    </nav>
+    <h1>GameHub-мир компьютерных игр</h1>
+    <h2>Добро пожаловать в GameHub!</h2>
+    <!--<h3>Открой мир любимых игр</h3>
+    <h4>Играй, Исследуй, Побеждай</h4>
+    <h5>Твоя игровая коллекция</h5>
+    <h6>Выбирай игру по настроению!</h6>
+
+    <p>Добро пожаловать на сайт о компьютерных играх! Здесь собраны популярные игры разных жанров:  от захватывающих приключений до веселых симуляторов.</p>
+
+     Изображение по ссылке из интернета
+    <img src="https://sys3.ru/synergyuniversity-ru/mediacenter/symbolism/ru_3.png" alt="Логотип" width="150">
+    Локальное изображение из папки проекта 
+    <img src="avatar.jpg" alt="Моя аватарка" width="150">
+
+    <p>
+        <a href="site2.html">Перейти на вторую страницу</a><br>
+        <a href="https://synergy.ru" target="_blank">Сайт университета</a>
+    </p>
+
+    <h2>Курсы обучения</h2>
+    <ol>
+        <li>HTML и CSS</li>
+        <li>JavaScript</li>
+        <li>Firebase и базы данных</li>
+    </ol>
+
+    <h2>Любимые игры</h2>
+    <ul>
+        <li>Cyberpunk 2077</li>
+        <li>Hades</li>
+        <li>Minecraft</li>
+    </ul>
+
+    
+    -->
+    <!-- ========================================== -->
+    <!-- ФОРМА ДОБАВЛЕНИЯ ИГРЫ ПЕРЕНЕСЕНА В ADMIN.HTML (ЛР10) -->
+    <!-- ========================================== -->
+    
+
+    <!-- ========================================== -->
+    <!-- БЛОК С КАРТОЧКАМИ ИГР (данные из Firestore) -->
+    <!-- ========================================== -->
+    <h2>Наши игры</h2>
+    <!-- Сюда JavaScript будет добавлять карточки -->
+    <section class="filters-section">
+      <h2>Поиск и фильтры</h2>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="search-input">Поиск:</label>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Название или жанр..."
+          />
+        </div>
+        <div class="filter-group">
+          <label for="genre-filter">Жанр:</label>
+          <select id="genre-filter">
+            <option value="">Все жанры</option>
+            <option value="action-adventure">action-adventure</option>
+            <option value="shooter">shooter</option>
+            <option value="First-Person Shooter">First-Person Shooter</option>
+            <option value="Sport">Sport</option>
+            <option value="survival horror">survival horror</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="rating-filter">Мин. рейтинг:</label>
+          <input
+            type="number"
+            id="rating-filter"
+            min="0"
+            max="10"
+            step="0.5"
+            placeholder="0"
+          />
+        </div>
+        <div class="filter-group">
+          <label for="sort-filter">Сортировка:</label>
+          <select id="sort-filter">
+            <option value="default">По умолчанию</option>
+            <option value="rating-desc">Рейтинг: по убыванию</option>
+            <option value="rating-asc">Рейтинг: по возрастанию</option>
+            <option value="title-asc">Название: А-Я</option>
+            <option value="title-desc">Название: Я-А</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters-actions">
+        <button type="button" id="reset-filters" class="reset-btn">
+          Сбросить фильтры
+        </button>
+        <span id="results-count" class="results-count">Найдено игр: 0</span>
+      </div>
+    </section>
+    <div class="card-container" id="games-container">
+        <p id="loading">Загрузка игр...</p>
+    </div>
+
+    <!-- ========================================== -->
+<!-- ЛИДЕРБОРД ПЕРЕНЕСЕН В RECORDS.HTML -->
+<!-- ========================================== -->
+
+
+    <!-- ========================================== -->
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ РЕДАКТИРОВАНИЯ -->
+    <!-- ========================================== -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-window">
+            <h2>Редактировать игру</h2>
+            <form id="edit-form">
+                <!-- Скрытое поле для ID документа -->
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-title">Название игры:</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-genre">Жанр:</label>
+                    <input type="text" id="edit-genre" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-rating">Рейтинг (0-10):</label>
+                    <input type="number" id="edit-rating" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-imageUrl">Ссылка на картинку:</label>
+                    <input type="url" id="edit-imageUrl">
+                </div>
+                <div class="form-group"><label for="edit-releaseDate">Дата выхода:</label><input type="date" id="edit-releaseDate"></div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="cancel-edit">Отмена</button>
+                    <button type="submit" class="save-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- МОДАЛЬНОЕ ОКНО АУТЕНТИФИКАЦИИ -->
+    <!-- ============================================== -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+            <!-- Кнопка закрытия -->
+            <button class="modal-close" id="modal-close">✕</button>
+
+            <!-- Заголовок -->
+            <h2 class="auth-title">Добро пожаловать!</h2>
+
+            <!-- Вкладки -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Вход</button>
+                <button class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль (мин. 6 символов):</label>
+                    <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ПОДКЛЮЧАЕМ FIREBASE -->
+    <!-- ============================================ -->
+    <script type="module">
+        // 1. Импортируем модули Firebase
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAnalytics } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+        // 2.  ВСТАВЬ СВОЙ КОНФИГ ИЗ FIREBASE!
+        const firebaseConfig = {
+            apiKey: "AIzaSyBiS4HZBvgkasExa2n5Di8iGQ1u1CR-MaQ",
+            authDomain: "games-f70bb.firebaseapp.com",
+            projectId: "games-f70bb",
+            storageBucket: "games-f70bb.firebasestorage.app",
+            messagingSenderId: "847727535941",
+            appId: "1:847727535941:web:a1522624429b0b7104002c",
+            measurementId: "G-CFF9NTKE7E"
+        };
+        // 3. Инициализация Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app); // ← ДОБАВИЛИ
+        try {
+            const analytics = getAnalytics(app);
+        } catch (e) {
+            console.warn('Analytics не запущен:', e.message);
+        }
+
+        // 4. ПРОВЕРКА ПОДКЛЮЧЕНИЯ
+        console.log(' Firebase подключен!');
+        console.log(' Project ID:', firebaseConfig.projectId);
+        console.log(' Firestore готов к работе!');
+        console.log('Auth готов!');
+
+        // Делаем db доступной глобально (для отладки)
+        window.firebaseConfig = firebaseConfig;
+        window.db = db;
+        window.auth = auth; // ← ДОБАВИЛИ
+        window.firebaseReady = true;
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
